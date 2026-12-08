@@ -9,7 +9,6 @@
   var MENU = window.SENJA_MENU;
 
   var LOKASI_DEFAULT = { lat: -6.2, lon: 106.82, nama: "Jakarta (default)" };
-  var IKON_KATEGORI = { "kopi": "☕", "non-kopi": "🍵", "makanan": "🍰" };
 
   var el = {
     status: document.getElementById("status-cuaca"),
@@ -20,15 +19,45 @@
     rekom: document.getElementById("rekomendasi"),
     pilihan: document.getElementById("pilihan-cuaca"),
     menuLengkap: document.getElementById("menu-lengkap"),
-    muatUlang: document.getElementById("muat-ulang")
+    muatUlang: document.getElementById("muat-ulang"),
+    latar: document.getElementById("latar")
   };
+  var latarAktif = { cuaca: null, svg: null, fokusX: 800 };
+
+  // Di layar sempit (HP), geser "jendela" SVG supaya objek utama tetap terlihat.
+  function sesuaikanLatar() {
+    var svg = latarAktif.svg;
+    if (!svg) return;
+    var U = Senja.UKURAN_LATAR, rasio = window.innerWidth / window.innerHeight;
+    var w = Math.min(U.lebar, U.tinggi * rasio);
+    var x = Math.max(0, Math.min(U.lebar - w, latarAktif.fokusX - w / 2));
+    svg.setAttribute("viewBox", x.toFixed(1) + " 0 " + w.toFixed(1) + " " + U.tinggi);
+  }
+
+  function gantiLatar(cuaca) {
+    if (latarAktif.cuaca === cuaca) return;
+    var hasil = Senja.latar(cuaca);
+    var lapisan = document.createElement("div");
+    lapisan.className = "lapisan-latar";
+    lapisan.innerHTML = hasil.svg;
+    el.latar.appendChild(lapisan);
+    latarAktif = { cuaca: cuaca, svg: lapisan.querySelector("svg"), fokusX: hasil.fokusX };
+    sesuaikanLatar();
+    // paksa reflow supaya transisi opacity berjalan
+    void lapisan.offsetWidth;
+    lapisan.classList.add("tampil");
+    Array.prototype.slice.call(el.latar.children, 0, -1).forEach(function (lama) {
+      lama.classList.remove("tampil");
+      setTimeout(function () { if (lama.parentNode) lama.parentNode.removeChild(lama); }, 1200);
+    });
+  }
 
   function kartuMenu(item, nomor) {
     var li = document.createElement("li");
     li.className = "kartu";
     li.innerHTML =
-      (nomor ? '<span class="nomor">#' + nomor + "</span>" : "") +
-      '<span class="kartu-ikon" aria-hidden="true">' + IKON_KATEGORI[item.kategori] + "</span>" +
+      (nomor ? '<span class="nomor">' + nomor + "</span>" : "") +
+      '<div class="gambar-menu">' + Senja.gambarMenu(item) + "</div>" +
       '<h3></h3><p class="desk"></p>' +
       '<div class="kartu-bawah"><span class="tag"></span><span class="harga"></span></div>';
     li.querySelector("h3").textContent = item.nama;
@@ -42,6 +71,7 @@
   function tampilkan(cuaca, detail) {
     var info = Senja.CUACA[cuaca];
     document.body.dataset.cuaca = cuaca;
+    gantiLatar(cuaca);
     el.ikon.textContent = info.ikon;
     el.label.textContent = info.label;
     el.detail.textContent = detail || "Mode simulasi";
@@ -123,6 +153,11 @@
       ul.className = "daftar";
       MENU.filter(function (m) { return m.kategori === kat; }).forEach(function (m) {
         var li = document.createElement("li");
+        var mini = document.createElement("span");
+        mini.className = "mini";
+        mini.setAttribute("aria-hidden", "true");
+        mini.innerHTML = Senja.gambarMenu(m);
+        li.appendChild(mini);
         var n = document.createElement("span");
         n.textContent = m.nama + (m.suhu !== "-" ? " (" + m.suhu + ")" : "");
         var p = document.createElement("span");
@@ -141,5 +176,6 @@
   renderPilihan();
   renderMenuLengkap();
   el.muatUlang.addEventListener("click", muatCuacaAsli);
+  window.addEventListener("resize", sesuaikanLatar);
   muatCuacaAsli();
 })();
