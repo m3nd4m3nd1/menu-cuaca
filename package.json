@@ -1,0 +1,9 @@
+{
+  "name": "kedai-kopi-senja",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Menu Kedai Kopi Senja dengan 3 rekomendasi berdasarkan cuaca",
+  "scripts": {
+    "test": "node --test"
+  }
+}

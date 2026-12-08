@@ -1,0 +1,163 @@
+:root {
+  --bg-1: #f6b26b;
+  --bg-2: #c0504d;
+  --krem: #fff8ef;
+  --kopi: #3b2418;
+  --kopi-muda: #7a5a46;
+  --aksen: #d9733b;
+  --radius: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--kopi);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  transition: background 0.6s ease;
+}
+
+/* Warna latar ikut cuaca */
+body[data-cuaca="panas"]   { --bg-1: #ffd166; --bg-2: #f3722c; }
+body[data-cuaca="cerah"]   { --bg-1: #f6b26b; --bg-2: #c0504d; }
+body[data-cuaca="berawan"] { --bg-1: #c9b8a6; --bg-2: #7d6b7d; }
+body[data-cuaca="hujan"]   { --bg-1: #7f8fa6; --bg-2: #3d4b63; }
+body[data-cuaca="badai"]   { --bg-1: #4b4e6d; --bg-2: #1f2033; }
+body[data-cuaca="sejuk"]   { --bg-1: #a8c5c9; --bg-2: #5e7f8f; }
+
+.hero {
+  text-align: center;
+  color: var(--krem);
+  padding: 2.5rem 1rem 1.5rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.hero h1 { margin: 0.2rem 0; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: 0.02em; }
+.hero .kecil { margin: 0; opacity: 0.9; }
+.hero .tagline { margin: 0; font-style: italic; opacity: 0.95; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panel {
+  background: var(--krem);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.cuaca {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+.cuaca h2 { margin: 0; }
+.cuaca .detail { margin: 0.2rem 0; color: var(--kopi-muda); font-size: 0.95rem; }
+.cuaca .pesan { margin: 0; }
+.ikon-besar { font-size: 3.5rem; line-height: 1; }
+.memuat .ikon-besar { animation: denyut 1s ease-in-out infinite; }
+@keyframes denyut { 50% { opacity: 0.4; } }
+
+.tombol {
+  border: 0;
+  background: var(--kopi);
+  color: var(--krem);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+.tombol:hover { background: var(--aksen); }
+
+.judul-bagian {
+  color: var(--krem);
+  margin: 0 0 0.75rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.panel .judul-bagian { color: var(--kopi); text-shadow: none; }
+.kecil-judul { font-size: 1.15rem; }
+
+.grid-rekom {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.kartu {
+  position: relative;
+  background: var(--krem);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  animation: muncul 0.4s ease both;
+}
+.kartu:nth-child(2) { animation-delay: 0.08s; }
+.kartu:nth-child(3) { animation-delay: 0.16s; }
+@keyframes muncul { from { opacity: 0; transform: translateY(8px); } }
+
+.kartu .nomor {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  font-weight: 700;
+  color: var(--aksen);
+}
+.kartu-ikon { font-size: 2.2rem; }
+.kartu h3 { margin: 0.5rem 0 0.25rem; }
+.kartu .desk { margin: 0 0 1rem; color: var(--kopi-muda); flex: 1; }
+.kartu-bawah { display: flex; justify-content: space-between; align-items: center; }
+.tag {
+  font-size: 0.8rem;
+  background: #f1e2d2;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+.harga { font-weight: 700; }
+
+.pilihan { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pilihan button {
+  border: 1px solid #e2cdb8;
+  background: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+.pilihan button[aria-pressed="true"] { background: var(--kopi); color: var(--krem); border-color: var(--kopi); }
+
+.menu-lengkap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem 2rem;
+}
+.menu-lengkap h3 { margin: 0 0 0.5rem; color: var(--aksen); }
+.daftar { list-style: none; margin: 0; padding: 0; }
+.daftar li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed #e2cdb8;
+}
+.catatan { font-size: 0.85rem; color: var(--kopi-muda); margin: 1rem 0 0; }
+
+footer { text-align: center; color: var(--krem); padding: 1rem; font-size: 0.85rem; }
+footer a { color: inherit; }
+
+@media (max-width: 560px) {
+  .cuaca { grid-template-columns: auto 1fr; }
+  .cuaca .tombol { grid-column: 1 / -1; }
+}
