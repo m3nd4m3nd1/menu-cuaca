@@ -6,11 +6,15 @@
   <title>Kedai Kopi Senja · Menu Sesuai Cuaca</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-cuaca="cerah">
+<body data-cuaca="">
+  <div id="latar" aria-hidden="true"></div>
+
   <header class="hero">
-    <p class="kecil">Selamat datang di</p>
-    <h1>Kedai Kopi Senja</h1>
-    <p class="tagline">Secangkir cerita untuk setiap cuaca</p>
+    <div class="papan">
+      <p class="kecil">Selamat datang di</p>
+      <h1>Kedai Kopi Senja<span class="matahari"> ☼</span></h1>
+      <p class="tagline">Secangkir cerita untuk setiap cuaca</p>
+    </div>
   </header>
 
   <main>
@@ -24,27 +28,27 @@
       <button type="button" class="tombol" id="muat-ulang">Cek cuaca asli</button>
     </section>
 
-    <section aria-labelledby="judul-rekom">
-      <h2 id="judul-rekom" class="judul-bagian">3 Rekomendasi Hari Ini</h2>
-      <ol class="grid-rekom" id="rekomendasi"></ol>
-    </section>
+    <h2 id="judul-rekom" class="judul-bagian">3 Rekomendasi Hari Ini</h2>
+    <ol class="grid-rekom" id="rekomendasi" aria-labelledby="judul-rekom"></ol>
 
     <section class="panel" aria-labelledby="judul-simulasi">
-      <h2 id="judul-simulasi" class="judul-bagian kecil-judul">Coba cuaca lain</h2>
+      <h2 id="judul-simulasi" class="judul-bagian">Coba cuaca lain</h2>
       <div class="pilihan" id="pilihan-cuaca"></div>
     </section>
 
     <section class="panel" aria-labelledby="judul-menu">
-      <h2 id="judul-menu" class="judul-bagian kecil-judul">Menu Lengkap</h2>
+      <h2 id="judul-menu" class="judul-bagian">Menu Lengkap</h2>
       <div class="menu-lengkap" id="menu-lengkap"></div>
       <p class="catatan">*Menu dan harga adalah data contoh (dummy).</p>
     </section>
   </main>
 
-  <footer>Data cuaca: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+  <footer><span>Data cuaca: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></footer>
 
   <script src="js/menu-data.js"></script>
   <script src="js/recommend.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/menu-art.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
